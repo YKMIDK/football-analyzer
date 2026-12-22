@@ -1,0 +1,30 @@
+name: Brief del progetto
+description: Definisci un nuovo progetto o chiarisci una richiesta di prodotto.
+title: "Brief: "
+body:
+  - type: markdown
+    attributes:
+      value: "Collega il problema e gli esiti desiderati. Non inserire password, token o dati riservati."
+  - type: textarea
+    id: idea
+    attributes:
+      label: Idea e problema
+      description: Cosa vuoi realizzare e per chi?
+      placeholder: Descrivi il bisogno e il risultato desiderato.
+    validations:
+      required: true
+  - type: textarea
+    id: outcomes
+    attributes:
+      label: Risultati e criteri di successo
+      description: Cosa deve poter fare o ottenere la persona che userà il progetto?
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Vincoli, preferenze e non-obiettivi
+      description: Stack, scadenze, budget, piattaforme o funzioni da evitare.
+  - type: textarea
+    id: open-questions
+    attributes:
+      label: Questioni da decidere
+      description: Quali scelte richiedono un confronto prima dell'implementazione?

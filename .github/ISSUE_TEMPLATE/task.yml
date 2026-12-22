@@ -1,0 +1,38 @@
+name: Task di progetto
+description: Registra una modifica circoscritta con risultato e verifica attesi.
+title: ""
+body:
+  - type: markdown
+    attributes:
+      value: "Un task dovrebbe produrre un esito verificabile. Collega il brief o la decisione a cui appartiene."
+  - type: textarea
+    id: goal
+    attributes:
+      label: Risultato desiderato
+      description: Quale problema o opportunità affronta questo task?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Criteri di accettazione
+      description: Elenca comportamenti o risultati osservabili.
+      placeholder: |
+        - [ ] ...
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Ambito, vincoli e fuori ambito
+      description: Indica dipendenze, rischi o parti che non devono cambiare.
+  - type: dropdown
+    id: preferred-agent
+    attributes:
+      label: Agente preferito (facoltativo)
+      options:
+        - Nessuna preferenza
+        - Claude Code
+        - Codex
+        - Antigravity
+        - Google AI Studio

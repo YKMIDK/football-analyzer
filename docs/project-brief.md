@@ -2,23 +2,25 @@
 
 ## Idea in una frase
 
-Strumento gratuito e locale di video e match analysis per analizzare la propria squadra e le avversarie con tracciabilità rigorosa delle evidenze.
+Strumento gratuito e locale di **Video Analysis professionale** e **Match Analysis** per preparare le partite analizzando squadre, giocatori e allenatori con tracciabilità rigorosa delle evidenze — con modulo **Tracking 2D opzionale** quando si dispone di una camera larga fissa.
 
 ## Problema e persone coinvolte
 
 - Chi userà il risultato: allenatore, match analyst e staff tecnico di club dilettantistici o giovanili.
-- Problema concreto: trasformare clip video (10–30 s senza stacchi) e osservazioni in campo in replay 2D, eventi taggati, schede squadra e report verificabili, senza software costosi.
+- Problema concreto: trasformare qualsiasi video di partita (TV, streaming, highlights o camera tattica) e le osservazioni in campo in clip taggate con precisione, schede su squadra/giocatori/allenatore, KPI verificabili e un piano partita pronto per lo spogliatoio, senza software costosi o GPU dedicate.
 - Contesto d'uso: PC Windows, 16 GB di RAM, senza GPU dedicata, budget zero.
 
 ## Obiettivi e non-obiettivi
 
-- Obiettivi:
-  - R1: Replay 2D (demo → video reale tramite `pitch-replay` → correzione identità e squadre).
-  - R2: Modello dati ed eventi condiviso (`src/match_analysis/models.py` e UI web).
-  - R3: Video Analysis con player locale, tagging rapido ed elenco clip.
-  - R4: Schede strutturate per propria squadra e avversaria sulle 4 aree (tattica, tecnica, fisica, psicologica osservabile).
-  - R5: KPI con definizione/denominatore/fonte/N, finding classificati e report esportabile.
+- Obiettivi principali (funzionano subito nel browser, zero Python/GPU):
+  - **01 Flusso partita**: checklist guidata in 5 passi + metadati partita, moduli, allenatori e tipo di ripresa.
+  - **02 Video analisi**: player MP4 locale con avanzamento fotogramma per fotogramma, scorciatoie tastiera (`Space`, `←`/`→`, `I`/`O`, `1–8`), tagging guidato in 3 step (fase+esito, chi/quando/zona 3×3, evidenza osservabile), playlist filtrabile ed export CSV/JSON.
+  - **03 Match analysis**: analisi separata di avversaria e propria squadra su **Squadra (4 aree)**, **Giocatori chiave** e **Allenatore** (profilo tattico-decisionale).
+  - **04 KPI e Piano**: KPI auto-calcolati direttamente dai tag reali (definizione, denominatore, fonte, `N`, stato `VERIFICATO`/`SIMULATO`/`NON VALUTABILE`), Piano Partita (`IN_POSSESSO`, `NON_POSSESSO`, `TRANSIZIONI_PIA`), finding classificati ed export stampa/PDF e Markdown.
+- Modulo opzionale (per camera larga che riprende tutto il campo):
+  - **05 Tracking 2D (opt)**: supporto a `pitch-replay` (locale o notebook Google Colab T4 GPU `notebooks/colab_extract.ipynb`) e import `tracking_web.json` con swap Casa↔Ospite ed esclusione arbitro.
 - Non-obiettivi:
+  - Il tracking 2D automatico non è un prerequisito del flusso di lavoro quotidiano.
   - Nessuna diagnosi psicologica (solo comportamenti osservabili).
   - Nessun commit di video, dati reali di giocatori o PDF di riferimento nel repository.
   - Nessuna copia o modifica del codice sorgente di `pitch-replay`.
@@ -28,10 +30,10 @@ Strumento gratuito e locale di video e match analysis per analizzare la propria 
 - UI e documentazione in italiano.
 - Ogni affermazione è classificata come `FATTO`, `MISURA`, `INFERENZA` o `RACCOMANDAZIONE`, con fonte.
 - Dati di prova marcati esplicitamente `SIMULATO`; carenza video marcata `NON VALUTABILE`.
-- Dipendenza esterna: `pitch-replay` fissata al commit `ad04c016ee34b46ac389d6dbb6d4b2e926fe9077`.
+- Dipendenza esterna opzionale: `pitch-replay` fissata al commit `ad04c016ee34b46ac389d6dbb6d4b2e926fe9077`.
 - Budget zero; PC Windows, 16 GB RAM, senza GPU dedicata.
 
 ## Stato attuale
 
-- Prima bozza funzionante della UI web interattiva (React + Vite + TypeScript + Tailwind) con dati `SIMULATO` e persistenza locale `localStorage`.
-- Struttura base del pacchetto Python `src/match_analysis/` (`models.py`, `replay.py`) e test base `tests/test_models.py` pronta per Windows/Python 3.11+.
+- UI web riprogettata sui 5 moduli guidati (`Flusso partita`, `Video analisi`, `Match analysis`, `KPI e Piano`, `Tracking 2D (opt)`) con dati `SIMULATO` e persistenza locale `localStorage` (`match-analysis-pro-state-v2`).
+- Pacchetto Python opzionale `src/match_analysis/` (`models.py`, `replay.py` con fix Windows `WinError 32`, `export_web.py` allineato allo schema reale `frames.parquet`) e notebook `notebooks/colab_extract.ipynb` per GPU T4 gratuita su Google Colab.

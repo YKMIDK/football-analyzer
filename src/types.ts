@@ -4,13 +4,28 @@ export type DataStatus = 'SIMULATO' | 'NON VALUTABILE' | 'VERIFICATO';
 
 export type TeamSide = 'PROPRIA' | 'AVVERSARIA';
 
+export type EventOutcome = 'POSITIVO' | 'NEGATIVO' | 'NEUTRO';
+
 export type AnalysisArea =
   | 'TATTICA'
   | 'TECNICA'
   | 'FISICA'
   | 'PSICOLOGICA_OSSERVABILE';
 
-export type NavTab = 'replay' | 'video' | 'eventi' | 'schede' | 'report';
+export type NavTab = 'home' | 'video' | 'analisi' | 'report' | 'tracking';
+
+export interface MatchMeta {
+  ownTeam: string;
+  opponentTeam: string;
+  competition: string;
+  matchDate: string;
+  ownFormation: string;
+  opponentFormation: string;
+  ownCoach: string;
+  opponentCoach: string;
+  cameraType: 'TV_HIGHLIGHTS' | 'TV_INTERA' | 'CAMERA_LARGA_FISSA' | 'DA_DEFINIRE';
+  contextNote: string;
+}
 
 export interface PlayerRef {
   id: string;
@@ -20,10 +35,8 @@ export interface PlayerRef {
   role: string;
   trackId: string;
   verified: boolean;
-  /** Normalized base coordinates [0..100] width x [0..100] height */
   baseX: number;
   baseY: number;
-  /** Delta offset applied over normalized timeline progress t in [0..1] */
   dx: number;
   dy: number;
 }
@@ -35,6 +48,7 @@ export interface EventTag {
   team: TeamSide;
   startSec: number;
   endSec: number;
+  outcome: EventOutcome;
   epistemicType: EpistemicType;
   source: string;
   status: DataStatus;
@@ -82,6 +96,50 @@ export interface TeamCardNote {
   status: DataStatus;
 }
 
+export interface PlayerProfile {
+  id: string;
+  team: TeamSide;
+  jersey: number;
+  name: string;
+  role: string;
+  preferredFoot: 'Destro' | 'Sinistro' | 'Ambidestro' | 'NON VALUTABILE';
+  keyStrength: string;
+  vulnerability: string;
+  observableBehavior: string;
+  tacticalTask: string;
+  source: string;
+  status: DataStatus;
+}
+
+export interface CoachProfile {
+  team: TeamSide;
+  name: string;
+  baseSystem: string;
+  inPossessionShape: string;
+  outOfPossessionShape: string;
+  pressingTriggers: string;
+  substitutionsPattern: string;
+  setPiecesNotes: string;
+  gameStateManagement: string;
+  source: string;
+  status: DataStatus;
+}
+
+export type MatchPlanBucket =
+  | 'IN_POSSESSO'
+  | 'NON_POSSESSO'
+  | 'TRANSIZIONI_PIA';
+
+export interface MatchPlanItem {
+  id: string;
+  bucket: MatchPlanBucket;
+  title: string;
+  instruction: string;
+  epistemicType: EpistemicType;
+  source: string;
+  status: DataStatus;
+}
+
 export const AREA_LABELS: Record<AnalysisArea, string> = {
   TATTICA: 'Tattica',
   TECNICA: 'Tecnica',
@@ -89,11 +147,23 @@ export const AREA_LABELS: Record<AnalysisArea, string> = {
   PSICOLOGICA_OSSERVABILE: 'Psicologica (comportamenti osservabili)',
 };
 
-export const EPISTEMIC_LABELS: Record<EpistemicType, string> = {
-  FATTO: 'FATTO',
-  MISURA: 'MISURA',
-  INFERENZA: 'INFERENZA',
-  RACCOMANDAZIONE: 'RACCOMANDAZIONE',
+export const OUTCOME_LABELS: Record<EventOutcome, string> = {
+  POSITIVO: 'Riuscito / Positivo',
+  NEGATIVO: 'Fallito / Critico',
+  NEUTRO: 'Neutro / Osservazione',
+};
+
+export const PLAN_BUCKET_LABELS: Record<MatchPlanBucket, string> = {
+  IN_POSSESSO: 'Fase di possesso',
+  NON_POSSESSO: 'Fase di non possesso',
+  TRANSIZIONI_PIA: 'Transizioni e palle inattive',
+};
+
+export const CAMERA_LABELS: Record<MatchMeta['cameraType'], string> = {
+  TV_HIGHLIGHTS: 'Highlights / Clip TV con stacchi',
+  TV_INTERA: 'Registrazione TV / streaming intera',
+  CAMERA_LARGA_FISSA: 'Camera tattica larga fissa',
+  DA_DEFINIRE: 'Da definire',
 };
 
 export const EPISTEMIC_COLORS: Record<EpistemicType, string> = {

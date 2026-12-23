@@ -1,17 +1,18 @@
 # Handoff tra agenti
 
-- **Obiettivo/issue:** Avvio prima bozza funzionante di Match Analysis Pro (R1–R5 UI con dati `SIMULATO` + scheletro Python `src/match_analysis/`).
+- **Obiettivo/issue:** Riprogettazione di Match Analysis Pro con focus principale su Video Analysis guidata e Match Analysis (squadra, giocatori, allenatore, KPI auto-calcolati e Piano Partita), mantenendo il Tracking 2D (`pitch-replay` / Google Colab) come modulo opzionale.
 - **Branch o PR:** Da verificare/creare tramite pannello GitHub di AI Studio (`YKMIDK/football-analyzer`).
-- **Stato:** implementazione (prima bozza pronta per revisione e push manuale).
+- **Stato:** implementazione completata e ripulita dai componenti v1 inutilizzati; pronta per revisione e verifica build/lint.
 - **Ultimo aggiornamento:** 2026-12-22
-- **Decisioni confermate:** `docs/decisions/0001-stack-ibrido-python-web.md`.
-- **File modificati:**
-  - Config e regole aggiornate dagli allegati: `.env.example`, `.gitignore`, `AGENTS.md`, `avvia-demo.bat`, `CLAUDE.md`, `GEMINI.md`, `pyproject.toml`, `README.md`, `ROADMAP.md`, `SECURITY.md`.
-  - Documentazione allineata: `docs/project-brief.md`, `docs/agent-handoff.md`, `docs/decisions/0001-stack-ibrido-python-web.md`.
-  - Pacchetto Python: `src/match_analysis/__init__.py`, `src/match_analysis/models.py`, `src/match_analysis/replay.py` (fix CLI `pitch_replay.cli` + shim Windows `WinError 32` per `.parquet`/`.npz`), `tests/test_models.py`.
-  - Accelerazione GPU gratuita: `notebooks/colab_extract.ipynb` (esegue `pitch-replay extract` su T4 GPU e genera `tracking_bundle.zip` con `tracking/` + `tracking_web.json` per la UI web).
-  - Prototipo UI web interattivo (anteprima in AI Studio): `package.json`, `vite.config.ts`, `tsconfig.json`, `index.html`, `src/index.css`, `src/types.ts`, `src/utils/homography.ts`, `src/data/demoData.ts`, `src/App.tsx`, `src/components/*`.
-- **Verifiche e risultati:** Build e TypeScript lint eseguiti sull'app web (dettagli nella risposta finale). `pytest` e `pitch-replay` non eseguiti nell'ambiente sandbox Node di AI Studio; vanno verificati su Windows via `avvia-demo.bat` o `pytest`.
-- **Problemi o limiti aperti:** La parte Python (`pitch-replay`) non gira nell'anteprima web di AI Studio; la UI web usa dati `SIMULATO` salvati in `localStorage` e permette di caricare un MP4 locale solo nel browser senza upload.
-- **Prossima azione:** Revisionare le modifiche, premere il pulsante GitHub in chat per committare/pushare sul repository, poi testare `avvia-demo.bat` su Windows.
-- **Autorizzazione GitHub:** richiesta esplicitamente dall'utente; push manuale tramite pannello GitHub di AI Studio.
+- **Decisioni confermate:**
+  - `docs/decisions/0001-stack-ibrido-python-web.md`
+  - `docs/decisions/0002-focus-video-e-match-analysis.md`
+- **File modificati o aggiunti in questo giro:**
+  - UI web: `src/types.ts`, `src/data/demoData.ts`, `src/App.tsx`, `src/components/WorkflowHomeView.tsx`, `src/components/VideoTagView.tsx`, `src/components/MatchAnalysisView.tsx`, `src/components/ReportView.tsx`, `src/components/TrackingOptionalView.tsx`.
+  - Rimossi componenti v1 non più referenziati: `src/components/EventsView.tsx`, `src/components/ReplayView.tsx`, `src/components/TeamCardsView.tsx`.
+  - Documentazione allineata: `ROADMAP.md`, `docs/project-brief.md`, `docs/decisions/0002-focus-video-e-match-analysis.md`, `docs/agent-handoff.md`.
+  - Python e Colab (mantenuti per il modulo opzionale Tracking 2D): `src/match_analysis/models.py`, `src/match_analysis/replay.py` (shim Windows `WinError 32`), `src/match_analysis/export_web.py` (schema reale `frames.parquet`), `notebooks/colab_extract.ipynb`.
+- **Verifiche e risultati:** `compile_applet` e `lint_applet` eseguiti sull'app web (esito riportato nella risposta finale). `pytest` e `pitch-replay` non girano nell'ambiente sandbox Node di AI Studio.
+- **Problemi o limiti aperti:** Il tracking automatico richiede camera larga fissa e preferibilmente GPU (Colab T4). La UI web funziona interamente in locale nel browser con persistenza `localStorage` (`match-analysis-pro-state-v2`).
+- **Prossima azione:** Provare il flusso completo (`01 Flusso partita` → `02 Video analisi` → `03 Match analysis` → `04 KPI e Piano`) su una partita reale; se si vuole salvare su GitHub, revisionare il diff e confermare il push manuale dal pannello GitHub.
+- **Autorizzazione GitHub:** nessun push automatico; attendere conferma esplicita dell'utente.

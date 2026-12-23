@@ -37,3 +37,15 @@ Queste istruzioni si applicano agli agenti che lavorano sul repository. Leggi an
 ## Consegna
 
 Usa `docs/agent-handoff.md` quando un altro agente dovrà continuare. Nella risposta all'utente indica in modo conciso cosa è cambiato, le verifiche osservate e il prossimo passo necessario.
+
+## Progetto: Match Analysis Pro
+
+Leggi `docs/project-brief.md`, `ROADMAP.md` e `docs/agent-handoff.md`. Rispondi e scrivi la UI in italiano.
+
+- Ogni affermazione è FATTO, MISURA, INFERENZA o RACCOMANDAZIONE, con fonte.
+- Ogni KPI ha definizione, denominatore, fonte e N. Dati di prova: "SIMULATO". Se il video non basta: "NON VALUTABILE".
+- Area psicologica: solo comportamenti osservabili, mai diagnosi.
+- Budget zero; PC Windows, 16 GB, senza GPU dedicata.
+- pitch-replay è una dipendenza fissata a un commit: non copiarne né modificarne il codice qui. Le estensioni stanno in `src/match_analysis/`.
+- Non mettere nel repository video, dati di giocatori o il manuale PDF.
+- Skill di dominio e avanzamento: `.agents/skills/`.

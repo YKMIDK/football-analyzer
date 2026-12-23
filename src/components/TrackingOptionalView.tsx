@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { BALL_KEYFRAMES, DEMO_DURATION_SEC } from '../data/demoData';
 import { PlayerRef } from '../types';
+import { PitchMarkings } from './TacticalPitchSvg';
 
 interface TrackingOptionalViewProps {
   players: PlayerRef[];
@@ -182,16 +183,16 @@ export const TrackingOptionalView: React.FC<TrackingOptionalViewProps> = ({
     <div className="space-y-6">
       <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="text-xs font-medium text-slate-500">
+          <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
             05 · Modulo opzionale · Per riprese con camera tattica larga fissa
           </p>
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight text-slate-900">
+          <h1 className="mt-1 text-xl lg:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
             Tracking 2D (pitch-replay / Google Colab)
           </h1>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 self-start">
-          <label className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg cursor-pointer transition-colors whitespace-nowrap">
+          <label className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-600 rounded-md cursor-pointer transition-colors whitespace-nowrap">
             <FileJson className="w-3.5 h-3.5" />
             Importa tracking_web.json
             <input
@@ -210,7 +211,7 @@ export const TrackingOptionalView: React.FC<TrackingOptionalViewProps> = ({
                 setTimeSec(6);
                 setPlaying(false);
               }}
-              className="px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg whitespace-nowrap"
+              className="px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-[#111927] border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-md whitespace-nowrap"
             >
               Torna a demo
             </button>
@@ -219,19 +220,19 @@ export const TrackingOptionalView: React.FC<TrackingOptionalViewProps> = ({
       </div>
 
       {/* Nota chiara: quando usarlo */}
-      <div className="bg-white border border-slate-200 rounded-xl px-5 py-4 text-xs text-slate-600 leading-relaxed space-y-1.5">
-        <p className="font-semibold text-slate-900">
+      <div className="bg-white dark:bg-[#111927] border border-slate-200 dark:border-slate-800 rounded-xl px-5 py-4 text-xs text-slate-600 dark:text-slate-300 leading-relaxed space-y-1.5">
+        <p className="font-semibold text-slate-900 dark:text-white">
           Quando conviene attivare questo modulo
         </p>
         <p>
           È del tutto <strong>opzionale</strong>: non serve per fare video analisi, schede squadra,
           profilo allenatore e report. Usalo solo quando hai una <strong>camera alta e larga</strong>{' '}
           (o una clip continua di 10–25 s senza stacchi) e vuoi estrarre il 2D automatico tramite{' '}
-          <code className="font-mono bg-slate-100 px-1 py-0.5 rounded">
+          <code className="font-mono bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded">
             notebooks/colab_extract.ipynb
           </code>{' '}
           (GPU gratuita su Google Colab) oppure in locale con{' '}
-          <code className="font-mono bg-slate-100 px-1 py-0.5 rounded">
+          <code className="font-mono bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded">
             py -m match_analysis.export_web build/tracking
           </code>
           .
@@ -239,16 +240,16 @@ export const TrackingOptionalView: React.FC<TrackingOptionalViewProps> = ({
       </div>
 
       {importError && (
-        <div className="bg-red-50 border border-red-200 rounded-xl px-4 py-2.5 text-xs text-red-800 flex items-center gap-2">
+        <div className="bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 rounded-xl px-4 py-2.5 text-xs text-red-800 dark:text-red-300 flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{importError}</span>
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-12 items-start">
-        <section className="xl:col-span-8 bg-white border border-slate-200 rounded-xl overflow-hidden">
-          <div className="px-4 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span className="font-medium text-slate-700">
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-12 items-start">
+        <section className="xl:col-span-8 bg-white dark:bg-[#111927] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+          <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span className="font-medium text-slate-700 dark:text-slate-200">
               {usingReal
                 ? `Tracking reale importato: ${importedSource} (${importedFrames.length} frame)`
                 : 'Sequenza dimostrativa (SIMULATO)'}
@@ -271,14 +272,7 @@ export const TrackingOptionalView: React.FC<TrackingOptionalViewProps> = ({
 
           <div className="p-4 bg-[#0F241C]">
             <svg viewBox="0 0 1050 680" className="w-full h-auto block rounded-md" role="img" aria-label="Campo 2D">
-              <rect x="0" y="0" width="1050" height="680" fill="#185C37" />
-              <g fill="none" stroke="rgba(255,255,255,0.72)" strokeWidth="2.5">
-                <rect x="20" y="20" width="1010" height="640" />
-                <line x1="525" y1="20" x2="525" y2="660" />
-                <circle cx="525" cy="340" r="88" />
-                <rect x="20" y="138" width="160" height="404" />
-                <rect x="870" y="138" width="160" height="404" />
-              </g>
+              <PitchMarkings />
 
               {usingReal && activeImportedFrame ? (
                 <>
@@ -374,12 +368,12 @@ export const TrackingOptionalView: React.FC<TrackingOptionalViewProps> = ({
             </svg>
           </div>
 
-          <div className="px-4 py-3 border-t border-slate-200 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="px-4 py-3 border-t border-slate-200 dark:border-slate-800 flex flex-col gap-3 sm:flex-row sm:items-center">
             <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() => setPlaying((v) => !v)}
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg"
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-600 rounded-md"
               >
                 {playing ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
                 {playing ? 'Pausa' : 'Avvia'}
@@ -391,11 +385,11 @@ export const TrackingOptionalView: React.FC<TrackingOptionalViewProps> = ({
                   setTimeSec(0);
                 }}
                 aria-label="Riporta all'inizio"
-                className="p-2 border border-slate-200 rounded-lg text-slate-600 hover:text-slate-900"
+                className="p-2 border border-slate-200 dark:border-slate-700 rounded-md text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
               </button>
-              <span className="font-mono text-xs tabular-nums text-slate-700">
+              <span className="font-mono text-xs tabular-nums text-slate-700 dark:text-slate-200">
                 {formatSec(baseTime + timeSec)}
               </span>
             </div>
@@ -407,19 +401,19 @@ export const TrackingOptionalView: React.FC<TrackingOptionalViewProps> = ({
               step={0.1}
               value={timeSec}
               onChange={(e) => setTimeSec(parseFloat(e.target.value))}
-              className="flex-1 accent-teal-700"
+              className="flex-1 accent-teal-600"
             />
 
-            <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-lg shrink-0">
+            <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-md shrink-0">
               {[0.5, 1, 2].map((rate) => (
                 <button
                   key={rate}
                   type="button"
                   onClick={() => setSpeed(rate)}
-                  className={`px-2 py-1 text-xs font-mono rounded-md ${
+                  className={`px-2 py-1 text-xs font-mono rounded ${
                     speed === rate
-                      ? 'bg-white text-slate-900 font-semibold shadow-xs'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? 'bg-white dark:bg-[#111927] text-slate-900 dark:text-white font-semibold shadow-xs'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   {rate}×
@@ -430,13 +424,13 @@ export const TrackingOptionalView: React.FC<TrackingOptionalViewProps> = ({
         </section>
 
         {/* Pannello correzione */}
-        <aside className="xl:col-span-4 bg-white border border-slate-200 rounded-xl p-5 space-y-4">
-          <div className="pb-3 border-b border-slate-100">
-            <h2 className="text-sm font-semibold text-slate-900 flex items-center gap-1.5">
-              <SlidersHorizontal className="w-4 h-4 text-slate-500" />
+        <aside className="xl:col-span-4 bg-white dark:bg-[#111927] border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4">
+          <div className="pb-3 border-b border-slate-100 dark:border-slate-800">
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-white flex items-center gap-1.5">
+              <SlidersHorizontal className="w-4 h-4 text-slate-500 dark:text-slate-400" />
               Correzione identità e squadra
             </h2>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               Clicca un pallino sul campo 2D per modificare squadra o escludere l’arbitro.
             </p>
           </div>
@@ -444,7 +438,7 @@ export const TrackingOptionalView: React.FC<TrackingOptionalViewProps> = ({
           {usingReal ? (
             selectedImportedId ? (
               <div className="space-y-3 text-xs">
-                <p className="font-mono text-slate-700">
+                <p className="font-mono text-slate-700 dark:text-slate-300">
                   Traccia selezionata: #{selectedImportedId}
                 </p>
                 <div className="flex flex-col gap-2">
@@ -464,10 +458,10 @@ export const TrackingOptionalView: React.FC<TrackingOptionalViewProps> = ({
                           [selectedImportedId]: opt.id,
                         }))
                       }
-                      className={`px-3 py-2 text-xs font-medium border rounded-lg text-left transition-colors ${
+                      className={`px-3 py-2 text-xs font-medium border rounded-md text-left transition-colors ${
                         trackOverrides[selectedImportedId] === opt.id
-                          ? 'bg-slate-900 text-white border-slate-900'
-                          : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                          ? 'bg-slate-900 dark:bg-teal-600 text-white border-slate-900 dark:border-teal-500'
+                          : 'bg-white dark:bg-[#0B1120] text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'
                       }`}
                     >
                       {opt.label}
@@ -476,7 +470,7 @@ export const TrackingOptionalView: React.FC<TrackingOptionalViewProps> = ({
                 </div>
               </div>
             ) : (
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 Nessuna traccia selezionata: clicca un pallino sul campo per correggerlo.
               </p>
             )
@@ -484,10 +478,16 @@ export const TrackingOptionalView: React.FC<TrackingOptionalViewProps> = ({
             selectedDemoPlayer && (
               <div className="space-y-3 text-xs">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-slate-500">
+                  <span className="font-mono text-slate-500 dark:text-slate-400">
                     Track {selectedDemoPlayer.trackId}
                   </span>
-                  <span className={selectedDemoPlayer.verified ? 'text-teal-700 font-medium' : 'text-amber-700 font-medium'}>
+                  <span
+                    className={
+                      selectedDemoPlayer.verified
+                        ? 'text-teal-700 dark:text-teal-400 font-medium'
+                        : 'text-amber-700 dark:text-amber-400 font-medium'
+                    }
+                  >
                     {selectedDemoPlayer.verified ? 'Verificato' : 'Da verificare'}
                   </span>
                 </div>
@@ -497,7 +497,7 @@ export const TrackingOptionalView: React.FC<TrackingOptionalViewProps> = ({
                   onChange={(e) =>
                     onUpdatePlayer({ ...selectedDemoPlayer, name: e.target.value })
                   }
-                  className="w-full px-2.5 py-2 border border-slate-200 rounded-lg"
+                  className="w-full px-2.5 py-2 bg-white dark:bg-[#0B1120] text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded-md"
                 />
                 <div className="flex flex-col gap-2">
                   <button
@@ -509,7 +509,7 @@ export const TrackingOptionalView: React.FC<TrackingOptionalViewProps> = ({
                           selectedDemoPlayer.team === 'PROPRIA' ? 'AVVERSARIA' : 'PROPRIA',
                       })
                     }
-                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2 border border-slate-200 rounded-lg hover:bg-slate-50 font-medium"
+                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-md hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium"
                   >
                     <ArrowLeftRight className="w-3.5 h-3.5" />
                     Cambia squadra
@@ -522,7 +522,7 @@ export const TrackingOptionalView: React.FC<TrackingOptionalViewProps> = ({
                         verified: !selectedDemoPlayer.verified,
                       })
                     }
-                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-teal-700 hover:bg-teal-800 text-white rounded-lg font-semibold"
+                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-teal-700 hover:bg-teal-600 text-white rounded-md font-semibold"
                   >
                     <Check className="w-3.5 h-3.5" />
                     {selectedDemoPlayer.verified ? 'Segna da verificare' : 'Conferma identità'}
@@ -530,7 +530,7 @@ export const TrackingOptionalView: React.FC<TrackingOptionalViewProps> = ({
                   <button
                     type="button"
                     onClick={onResetPlayers}
-                    className="text-[11px] text-slate-500 underline hover:text-slate-900 pt-1 text-left"
+                    className="text-[11px] text-slate-500 dark:text-slate-400 underline hover:text-slate-900 dark:hover:text-white pt-1 text-left"
                   >
                     Ripristina posizioni demo
                   </button>

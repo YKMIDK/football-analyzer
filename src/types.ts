@@ -14,6 +14,80 @@ export type AnalysisArea =
 
 export type NavTab = 'home' | 'video' | 'analisi' | 'report' | 'tracking';
 
+export type DrawTool =
+  | 'pointer'
+  | 'spotlight'
+  | 'ring'
+  | 'arrow'
+  | 'dashedArrow'
+  | 'curvedArrow'
+  | 'line'
+  | 'dashedLine'
+  | 'connector'
+  | 'rect'
+  | 'freehand';
+
+export interface DrawShape {
+  id: string;
+  tool: Exclude<DrawTool, 'pointer'>;
+  color: string;
+  strokeWidth: number;
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+  points?: Array<{ x: number; y: number }>;
+}
+
+export interface TimelineSnapshot {
+  id: string;
+  timeSec: number;
+  holdSec: number;
+  label: string;
+  team: TeamSide;
+  color: string;
+  shapes: DrawShape[];
+  imageDataUrl: string;
+  linkedEventId?: string;
+  createdAt: string;
+  status: DataStatus;
+}
+
+export type TagCategory =
+  | 'POSSESSO'
+  | 'NON_POSSESSO'
+  | 'TRANSIZIONI'
+  | 'PALLE_INATTIVE'
+  | 'SPECIALI';
+
+export const TAG_CATEGORY_ORDER: TagCategory[] = [
+  'POSSESSO',
+  'NON_POSSESSO',
+  'TRANSIZIONI',
+  'PALLE_INATTIVE',
+  'SPECIALI',
+];
+
+export const TAG_CATEGORY_LABELS: Record<TagCategory, string> = {
+  POSSESSO: 'Fase di possesso',
+  NON_POSSESSO: 'Fase di non possesso',
+  TRANSIZIONI: 'Transizioni',
+  PALLE_INATTIVE: 'Palle inattive',
+  SPECIALI: 'Speciali',
+};
+
+export interface TagButtonDef {
+  id: string;
+  key: string;
+  label: string;
+  color: string;
+  category: TagCategory;
+  area: AnalysisArea;
+  defaultOutcome: EventOutcome;
+  preRollSec: number;
+  postRollSec: number;
+}
+
 export interface MatchMeta {
   ownTeam: string;
   opponentTeam: string;
@@ -56,6 +130,7 @@ export interface EventTag {
   zone?: string;
   note: string;
   area: AnalysisArea;
+  color?: string;
 }
 
 export interface KpiRecord {
@@ -167,8 +242,8 @@ export const CAMERA_LABELS: Record<MatchMeta['cameraType'], string> = {
 };
 
 export const EPISTEMIC_COLORS: Record<EpistemicType, string> = {
-  FATTO: 'text-slate-700',
-  MISURA: 'text-teal-800',
-  INFERENZA: 'text-amber-800',
-  RACCOMANDAZIONE: 'text-blue-800',
+  FATTO: 'text-slate-700 dark:text-slate-300',
+  MISURA: 'text-teal-800 dark:text-teal-400',
+  INFERENZA: 'text-amber-800 dark:text-amber-400',
+  RACCOMANDAZIONE: 'text-blue-800 dark:text-blue-400',
 };
